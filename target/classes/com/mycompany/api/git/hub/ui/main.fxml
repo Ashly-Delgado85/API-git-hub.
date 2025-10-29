@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mycompany.api.git.hub.ui.MainController"
+            prefWidth="950" prefHeight="700">
+
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <HBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <TextField fx:id="txtUser" promptText="Ingrese usuario de GitHub..." prefWidth="300"/>
+            <Button text="🔍 Buscar" onAction="#onSearch" />
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO CENTRAL -->
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- PERFIL -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <ImageView fx:id="imgAvatar" fitWidth="140" fitHeight="140" preserveRatio="true"/>
+                <VBox spacing="5" alignment="CENTER_LEFT">
+                    <Label fx:id="lblName" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    <Label fx:id="lblBio" wrapText="true" style="-fx-text-fill: #444;"/>
+                    <Label fx:id="lblFollowers" style="-fx-text-fill: #222;"/>
+                    <Label fx:id="lblLocation" style="-fx-text-fill: #222;"/>
+                    <Label fx:id="lblBlog" style="-fx-text-fill: #222;"/>
+                    <Label fx:id="lblCreated" style="-fx-text-fill: #222;"/>
+                </VBox>
+            </HBox>
+
+            <!-- TABLA DE REPOSITORIOS -->
+            <TableView fx:id="tblRepos" prefHeight="300" prefWidth="850">
+                <columns>
+                    <TableColumn fx:id="colName" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colDesc" text="Descripción" prefWidth="250"/>
+                    <TableColumn fx:id="colLang" text="Lenguaje" prefWidth="100"/>
+                    <TableColumn fx:id="colStars" text="⭐ Estrellas" prefWidth="90"/>
+                    <TableColumn fx:id="colForks" text="🍴 Forks" prefWidth="90"/>
+                    <TableColumn fx:id="colUpdated" text="Última actualización" prefWidth="160"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <!-- GRÁFICO -->
+    <bottom>
+        <VBox spacing="10" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="📊 Distribución de lenguajes en repositorios"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <PieChart fx:id="chartLanguages" prefHeight="250" prefWidth="600"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

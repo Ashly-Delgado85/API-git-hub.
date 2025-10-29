@@ -1,0 +1,7 @@
+com\mycompany\api\git\hub\domain\Repo.class
+com\mycompany\api\git\hub\util\RateLimitInfo.class
+com\mycompany\api\git\hub\ui\MainController.class
+com\mycompany\api\git\hub\util\Formatter.class
+com\mycompany\api\git\hub\service\GitHubApi.class
+com\mycompany\api\git\hub\ui\App.class
+com\mycompany\api\git\hub\domain\User.class
